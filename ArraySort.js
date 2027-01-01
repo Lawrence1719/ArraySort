@@ -35,6 +35,8 @@ elementInput.addEventListener('keydown', (e) => {
 });
 clearAllButton.addEventListener('click', clearAllElements);
 sortButton.addEventListener('click', sortElements);
+ascendingRadio.addEventListener('change', clearSortedResults);
+descendingRadio.addEventListener('change', clearSortedResults);
 
 // Functions
 function handleAddElement() {
@@ -58,8 +60,7 @@ function handleAddElement() {
   elements = [...elements, ...newElements];
   elementInput.value = '';
   hideError();
-  renderElements();
-  updateClearAllButton();
+  refreshElements();
 }
 
 function showError(message) {
@@ -81,10 +82,16 @@ function updateClearAllButton() {
 
 function clearAllElements() {
   elements = [];
+  refreshElements();
+}
+
+function refreshElements() {
   renderElements();
   updateClearAllButton();
-  
-  // Also clear sorted results
+  clearSortedResults();
+}
+
+function clearSortedResults() {
   sortedElements = [];
   renderSortedElements();
 }
@@ -112,12 +119,10 @@ function renderElements() {
 
 function handleRemoveElement(index) {
   elements.splice(index, 1);
-  renderElements();
-  updateClearAllButton();
+  refreshElements();
 }
 
 function sortElements() {
-  console.log('call sortElement');
   if (elements.length === 0) {
     showError('Please add elements to sort');
     return;
@@ -136,8 +141,6 @@ function sortElements() {
     const numB = Number(b);
 
     if (!isNaN(numA) && !isNaN(numB)) {
-      console.log(`first: ${numA}`);
-      console.log(`second: ${numB}`);
       return sortOrder === 'ascending' ? numA - numB : numB - numA;
     }
 
@@ -156,6 +159,7 @@ function sortElements() {
 }
 
 function renderSortedElements() {
+  sortedElementsContainer.replaceChildren();
   if (sortedElements.length === 0) {
     placeholder.style.display = 'block';
     sortedElementsContainer.style.display = 'none';
@@ -164,7 +168,6 @@ function renderSortedElements() {
 
   placeholder.style.display = 'none';
   sortedElementsContainer.style.display = 'flex';
-  sortedElementsContainer.innerHTML = '';
   
   sortedElements.forEach((element) => {
     const elementDiv = document.createElement('div');
