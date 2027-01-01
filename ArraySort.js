@@ -130,27 +130,20 @@ function sortElements() {
 
   hideError();
 
-  // Create a copy of the elements array
-  const elementsCopy = [...elements];
-  const sortOrder = ascendingRadio.checked ? 'ascending' : 'descending';
+  const direction = ascendingRadio.checked ? 1 : -1;
+  const textOrder = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
-  // Sort the elements
-  elementsCopy.sort((a, b) => {
-    // Check if both elements are numbers
-    const numA = Number(a);
-    const numB = Number(b);
+  // Keep numbers and text in separate groups. Comparing a numeric string
+  // as text only some of the time can make the ordering cyclic.
+  sortedElements = [...elements].sort((a, b) => {
+    const numberA = Number(a);
+    const numberB = Number(b);
+    const numericA = Number.isFinite(numberA);
+    const numericB = Number.isFinite(numberB);
 
-    if (!isNaN(numA) && !isNaN(numB)) {
-      return sortOrder === 'ascending' ? numA - numB : numB - numA;
-    }
-
-    // If not both numbers, sort as strings
-    return sortOrder === 'ascending'
-      ? a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' })
-      : b.localeCompare(a, undefined, { numeric: true, sensitivity: 'base' });
+    if (numericA !== numericB) return numericA ? -direction : direction;
+    return direction * (numericA ? numberA - numberB : textOrder.compare(a, b));
   });
-
-  sortedElements = elementsCopy;
   renderSortedElements();
 
   // Trigger animation
