@@ -34,11 +34,11 @@
     <section>
       <h2>Enter elements to sort</h2>
       <div class="input-group">
-        <input type="text" id="elementInput" placeholder="e.g., A, 5.6, 3, X, 2.1" />
+        <input type="text" id="elementInput" aria-label="Comma-separated elements" placeholder="e.g., A, 5.6, 3, X, 2.1" />
         <button id="addButton">+ Add Element</button>
       </div>
 
-      <div id="errorAlert" class="alert" style="display: none;">
+      <div id="errorAlert" role="alert" class="alert" style="display: none;">
         <svg class="alert-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"></circle>
           <line x1="12" y1="8" x2="12" y2="12"></line>
@@ -77,7 +77,7 @@
     <!-- Output Section -->
     <section>
       <h2>Sorted Results</h2>
-      <div id="sortResults" class="card sort-results">
+      <div id="sortResults" aria-live="polite" class="card sort-results">
         <p id="placeholder" class="placeholder">Sorted elements will appear here</p>
         <div id="sortedElementsContainer" class="elements-container" style="display: none;"></div>
       </div>
