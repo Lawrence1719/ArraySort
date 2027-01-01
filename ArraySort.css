@@ -160,6 +160,12 @@ button.danger:hover {
   margin-top: 0.5rem;
 }
 
+.element,
+.sorted-element {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .element {
   background-color: #f3f4f6;
   padding: 0.25rem 0.75rem;
@@ -172,16 +178,17 @@ button.danger:hover {
 
 .element .remove-btn {
   font-size: 1rem;
-  color: #9ca3af;
+  color: #4b5563;
   background: none;
   border: none;
   padding: 0;
-  opacity: 0;
-  transition: opacity 0.2s, color 0.2s;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
 }
 
-.element:hover .remove-btn {
-  opacity: 1;
+.element .remove-btn:focus-visible {
+  outline: 2px solid #1e40af;
+  outline-offset: 2px;
 }
 
 .element .remove-btn:hover {

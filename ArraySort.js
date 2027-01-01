@@ -83,6 +83,7 @@ function updateClearAllButton() {
 function clearAllElements() {
   elements = [];
   refreshElements();
+  elementInput.focus();
 }
 
 function refreshElements() {
@@ -109,6 +110,7 @@ function renderElements() {
     const removeButton = document.createElement('button');
     removeButton.className = 'remove-btn';
     removeButton.textContent = '×';
+    removeButton.setAttribute('aria-label', `Remove ${element}`);
     removeButton.addEventListener('click', () => handleRemoveElement(index));
     
     elementDiv.appendChild(textSpan);
@@ -120,6 +122,8 @@ function renderElements() {
 function handleRemoveElement(index) {
   elements.splice(index, 1);
   refreshElements();
+  const buttons = elementsContainer.querySelectorAll('.remove-btn');
+  (buttons[index] || buttons[index - 1] || elementInput).focus();
 }
 
 function sortElements() {
